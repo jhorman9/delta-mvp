@@ -1,0 +1,3833 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#101f31" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Operaciones de certificados · Petróleos Delta</title>
+    <style>
+      :root {
+        --ink: #152b40;
+        --sub: #576b7b;
+        --line: #dde4e8;
+        --nav: #0d2339;
+        --accent: #ec793e;
+        --navy: #174666;
+        --teal: #087468;
+        --page: #f4f6f8;
+        --panel: white;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--page);
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 960px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ol,
+      dl {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.043em;
+        line-height: 1.16;
+      }
+      h1 {
+        font-weight: 660;
+        font-size: clamp(28px, 2.8vw, 42px);
+      }
+      h2 {
+        font-weight: 660;
+        font-size: clamp(19px, 1.7vw, 25px);
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 650;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.42;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ee874d;
+        outline-offset: 3px;
+      }
+      button {
+        transition:
+          background 0.15s,
+          color 0.15s,
+          box-shadow 0.15s;
+      }
+      svg.icon {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        vertical-align: middle;
+        flex: none;
+      }
+      .skip {
+        position: fixed;
+        top: -80px;
+        z-index: 20;
+        background: white;
+        padding: 12px;
+      }
+      .skip:focus {
+        top: 4px;
+      }
+      .sr {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .actions,
+      .btn,
+      .cardtitle,
+      .queue,
+      .personcell,
+      .method,
+      .textbtn,
+      .inbox-link,
+      .badge,
+      .filters,
+      .searchbox,
+      .pager,
+      .pager > div,
+      .tabs,
+      .latehint,
+      .modalhead,
+      .twodates,
+      .detailid,
+      .order-amount,
+      .detailbody .overline,
+      .cardheader,
+      .cardfoot,
+      .legend,
+      .legend span,
+      .stat span,
+      .mix,
+      .mix-row > div,
+      .logrow,
+      .pagehead {
+        display: flex;
+        align-items: center;
+      }
+      main {
+        outline: 0;
+      }
+      .pagehead {
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .btn {
+        min-height: 38px;
+        padding: 8px 13px;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid #ccd6de;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 630;
+        color: #324b60;
+        background: #fff;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: #f2f6f8;
+      }
+      .btn .icon {
+        width: 15px;
+        height: 15px;
+      }
+      .datebutton .icon:last-child {
+        width: 12px;
+      }
+      .btn.primary {
+        background: #133f5c;
+        color: white;
+        border-color: #133f5c;
+      }
+      .btn.primary:hover {
+        background: #1f526f;
+      }
+      .wide {
+        width: 100%;
+      }
+      .card {
+        background: white;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .cardtitle,
+      .modalhead,
+      .detailid,
+      .pager,
+      .cardheader,
+      .cardfoot,
+      .order-amount {
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .inbox {
+        padding: 19px 21px 13px;
+        display: flex;
+        flex-direction: column;
+      }
+      .taskcount {
+        padding: 4px 8px;
+        background: #fff1e4;
+        border: 1px solid #f6d7bb;
+        color: #8a4b21;
+        font-size: 12px;
+        border-radius: 20px;
+        font-weight: 650;
+      }
+      .queuelist {
+        margin-top: 8px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .queue {
+        width: 100%;
+        padding: 9px 0;
+        gap: 10px;
+        border-bottom: 1px solid #e9edf0;
+        text-align: left;
+      }
+      .queue:last-child {
+        border: 0;
+      }
+      .queue:hover .qname {
+        text-decoration: underline;
+      }
+      .queue > svg {
+        width: 12px;
+        color: #8696a5;
+      }
+      .qicon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+      }
+      .qicon svg {
+        width: 16px;
+        height: 16px;
+      }
+      .qicon.plum {
+        background: #f0eaf7;
+        color: #73518b;
+      }
+      .qicon.blue {
+        background: #e6f0f7;
+        color: #386985;
+      }
+      .qicon.amber {
+        background: #fcecdf;
+        color: #9b5b32;
+      }
+      .qname {
+        font-size: 14px;
+        font-weight: 580;
+      }
+      .queue strong {
+        margin-left: auto;
+        font-size: 18px;
+        letter-spacing: -0.025em;
+      }
+      .inbox-link {
+        background: #eef3f6;
+        justify-content: center;
+        border-radius: 7px;
+        min-height: 31px;
+        margin-top: 5px;
+        font-size: 12px;
+        font-weight: 650;
+        color: #32526a;
+      }
+      .inbox-link:hover {
+        background: #e1ebf0;
+      }
+      .tabletitle {
+        padding: 18px 21px;
+      }
+      .textbtn {
+        color: #245c7a;
+        font-size: 13px;
+        font-weight: 650;
+        gap: 6px;
+        min-height: 28px;
+        padding: 4px 0;
+      }
+      .textbtn:hover,
+      .orderlink:hover {
+        text-decoration: underline;
+      }
+      .textbtn svg {
+        width: 15px;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background: #f7f9fa;
+        font-size: 12px;
+        color: #576c7b;
+        font-weight: 600;
+        border-block: 1px solid #e3e9ec;
+        padding: 8px 12px;
+      }
+      td {
+        border-bottom: 1px solid #e8edf0;
+        padding: 10px 12px;
+        line-height: 1.35;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 21px;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 21px;
+      }
+      th:last-child,
+      td.money {
+        text-align: right;
+      }
+      .tablewrap table:not(:has(tr[data-open])) th:last-child {
+        text-align: left;
+      }
+      tr[data-open] {
+        cursor: pointer;
+      }
+      tr[data-open]:hover td {
+        background: #f4f8fa;
+      }
+      .personcell {
+        gap: 10px;
+      }
+      .personcell b {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .personcell small,
+      .cellsub {
+        display: block;
+        font-size: 11.5px;
+        color: var(--sub);
+        margin-top: 2px;
+      }
+      .money,
+      .orderlink {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .money {
+        font-weight: 670;
+      }
+      .orderlink {
+        font-size: 13px;
+        padding: 1px 0;
+        color: #2c526d;
+        font-weight: 640;
+      }
+      .badge {
+        display: inline-flex;
+        gap: 6px;
+        border: 1px solid transparent;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 610;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .badge i {
+        height: 5px;
+        width: 5px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .badge.ok {
+        background: #e6f5eb;
+        color: #246346;
+      }
+      .badge.issue {
+        background: #fce9e7;
+        color: #963f39;
+      }
+      .badge.wait {
+        background: #fff2df;
+        color: #89581f;
+      }
+      .badge.neutral {
+        background: #edf1f5;
+        color: #455d71;
+      }
+      .method {
+        gap: 6px;
+        font-size: 13px;
+      }
+      .method svg {
+        width: 15px;
+        color: #637b89;
+      }
+      .yp {
+        font-size: 13px;
+        font-weight: 760;
+        letter-spacing: -0.03em;
+        color: #206da1;
+      }
+      .empty {
+        padding: 34px;
+        text-align: center;
+        display: grid;
+        place-items: center;
+        gap: 6px;
+      }
+      .empty p,
+      .sub,
+      .muted {
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.5;
+      }
+      .filters {
+        gap: 9px;
+        padding: 13px 20px;
+        border-top: 1px solid #e5ebee;
+      }
+      .searchbox {
+        border: 1px solid #cbd6de;
+        background: #fff;
+        gap: 7px;
+        min-width: 190px;
+        max-width: 430px;
+        flex: 1;
+        border-radius: 8px;
+        padding: 0 10px;
+      }
+      .searchbox input {
+        width: 100%;
+        border: 0;
+        padding: 9px 0;
+        outline: 0;
+        background: transparent;
+        font-size: 13px;
+      }
+      .searchbox:focus-within {
+        outline: 2px solid #50788b;
+      }
+      .searchbox svg {
+        width: 15px;
+        color: var(--sub);
+      }
+      select {
+        color: #375064;
+        border: 1px solid #cbd6de;
+        border-radius: 8px;
+        background: white;
+        padding: 8px;
+        font-size: 13px;
+        min-height: 35px;
+      }
+      .tabs {
+        background: #eef2f5;
+        border-radius: 9px;
+        padding: 3px;
+        gap: 2px;
+        width: fit-content;
+      }
+      .tab {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 7px;
+        color: #526775;
+      }
+      .tab[aria-pressed="true"] {
+        background: #fff;
+        color: #1c435d;
+        box-shadow: 0 1px 4px #253b4c22;
+      }
+      .tab:hover {
+        color: #102c43;
+      }
+      .latehint {
+        margin: 0 20px 13px;
+        border: 1px solid #f0d6af;
+        border-radius: 8px;
+        padding: 5px 10px;
+        gap: 8px;
+        font-size: 13px;
+        color: #81552a;
+        background: #fff7e9;
+      }
+      .latehint .textbtn {
+        margin-left: auto;
+        color: #774a22;
+      }
+      .pager {
+        border-top: 1px solid var(--line);
+        padding: 11px 20px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .pager > div {
+        gap: 7px;
+      }
+      .iconbtn {
+        width: 31px;
+        height: 31px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid #d0dae0;
+        background: white;
+        border-radius: 7px;
+        font-size: 20px;
+      }
+      .iconbtn .icon {
+        width: 14px;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      .stat {
+        padding: 18px 21px;
+      }
+      .stat span {
+        gap: 8px;
+        font-size: 14px;
+        color: #475c70;
+      }
+      .stat strong {
+        display: block;
+        font-size: 32px;
+        letter-spacing: -0.045em;
+        margin-top: 9px;
+      }
+      .stat:first-child {
+        background: #142e47;
+        color: white;
+        border-color: #142e47;
+      }
+      .stat:first-child span {
+        color: #e5eff6;
+      }
+      .chartgrid,
+      .reportgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      .pad {
+        padding: 20px;
+      }
+      .cardheader p {
+        color: var(--sub);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .chartbox {
+        margin-top: 6px;
+      }
+      .chartbox svg.plot {
+        width: 100%;
+        height: 157px;
+        display: block;
+      }
+      .plot text {
+        font: 11px Arial;
+        fill: #586e80;
+      }
+      .cardfoot {
+        border-top: 1px solid var(--line);
+        margin-top: 7px;
+        padding-top: 10px;
+      }
+      .cardfoot small,
+      .legend {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .legend {
+        gap: 13px;
+      }
+      .legend span {
+        gap: 6px;
+      }
+      .legend i {
+        width: 14px;
+        height: 3px;
+        background: #ee793c;
+        border-radius: 3px;
+      }
+      .legend i.prev {
+        border-top: 2px dashed #8f9eb2;
+        height: 0;
+        background: transparent;
+      }
+      .mix {
+        min-height: 160px;
+        justify-content: space-evenly;
+        gap: 12px;
+      }
+      .ring {
+        width: clamp(100px, 10vw, 150px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(
+          #215378 0 var(--split),
+          #f39b67 var(--split) 100%
+        );
+      }
+      .ring > span {
+        width: 74%;
+        height: 74%;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: white;
+        color: #476174;
+      }
+      .ring svg {
+        width: 25px;
+        height: 25px;
+      }
+      .mix-row {
+        font-size: 13px;
+        margin: 12px 0;
+      }
+      .mix-row > div {
+        gap: 6px;
+        margin-bottom: 3px;
+        color: var(--sub);
+      }
+      .mix-row b {
+        font-size: 11px;
+      }
+      .mix-row strong {
+        font-size: 16px;
+      }
+      .swatch {
+        width: 8px;
+        height: 8px;
+        border-radius: 3px;
+        background: #215378;
+      }
+      .swatch.s1 {
+        background: #f39b67;
+      }
+      .activityfilters {
+        margin-bottom: 12px;
+      }
+      .tablehead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 20px;
+      }
+      .activityfilters .filters {
+        border-top: 0;
+      }
+      .smallDialog,
+      .drawer {
+        color: var(--ink);
+        background: white;
+        border: 1px solid #d3dde3;
+        box-shadow: 0 16px 64px #102b4540;
+      }
+      .smallDialog::backdrop,
+      .drawer::backdrop {
+        background: #0c223c72;
+        backdrop-filter: blur(3px);
+      }
+      .smallDialog {
+        width: 410px;
+        padding: 22px;
+        border-radius: 16px;
+      }
+      .presets {
+        display: flex;
+        gap: 7px;
+        margin: 17px 0;
+      }
+      .twodates {
+        gap: 12px;
+      }
+      .twodates label {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .twodates input {
+        display: block;
+        width: 100%;
+        border: 1px solid #cbd7df;
+        margin-top: 5px;
+        border-radius: 8px;
+        padding: 7px;
+      }
+      .smallDialog .muted {
+        margin: 11px 0;
+      }
+      .drawer {
+        padding: 0;
+        border: 0;
+        margin: 0 0 0 auto;
+        width: 510px;
+        height: 100%;
+        max-height: 100%;
+        max-width: 95vw;
+      }
+      .drawer[open] {
+        animation: enter 0.18s ease-out;
+      }
+      .detailhead {
+        background: #102e49;
+        padding: 20px 25px;
+        color: white;
+      }
+      .detailid {
+        margin-bottom: 5px;
+      }
+      .detailid > span {
+        font-size: 13px;
+        color: #d1e0ea;
+      }
+      .detailid .iconbtn {
+        color: white;
+        border-color: #8295a85c;
+        background: #ffffff0e;
+      }
+      .detailhead h2 {
+        font-size: 28px;
+      }
+      .detailhead p {
+        color: #c9dae7;
+        font-size: 13px;
+        margin: 5px 0 15px;
+      }
+      .order-amount {
+        border-top: 1px solid #ffffff33;
+        padding-top: 12px;
+      }
+      .order-amount b {
+        font-size: 25px;
+        letter-spacing: -0.035em;
+      }
+      .detailbody {
+        padding: 17px 24px;
+      }
+      .detailbody > .tabs {
+        margin-bottom: 18px;
+      }
+      .order-flow,
+      .detaildata {
+        padding: 15px 0 17px;
+        border-bottom: 1px solid var(--line);
+      }
+      .order-flow {
+        padding-top: 0;
+      }
+      .flow {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 0;
+        margin: 15px 0;
+      }
+      .flow li {
+        position: relative;
+        min-width: 0;
+      }
+      .flow li:not(:last-child):before {
+        content: "";
+        position: absolute;
+        left: 26px;
+        right: 3px;
+        top: 12px;
+        height: 2px;
+        background: #e1e7eb;
+      }
+      .flow li.complete:not(:last-child):before {
+        background: #a3cabc;
+      }
+      .flowicon {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eff2f4;
+        color: #657686;
+        font-size: 12px;
+      }
+      .flowicon svg {
+        width: 13px;
+      }
+      .complete .flowicon {
+        background: #d8eee3;
+        color: #24694e;
+      }
+      .current .flowicon {
+        background: #ffe4cc;
+        color: #934b1e;
+      }
+      .flow strong,
+      .flow small {
+        display: block;
+        letter-spacing: -0.02em;
+      }
+      .flow strong {
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .flow small {
+        font-size: 11px;
+        color: var(--sub);
+        line-height: 1.28;
+        margin-top: 3px;
+      }
+      .overline {
+        gap: 5px;
+        padding-bottom: 12px;
+        font-size: 12px;
+        color: #905621;
+      }
+      .overline svg {
+        width: 15px;
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        gap: 7px 10px;
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .kv dt {
+        color: var(--sub);
+      }
+      .kv dd {
+        margin: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+        font-weight: 600;
+      }
+      .detaildata textarea {
+        display: block;
+        margin: 12px 0 7px;
+        width: 100%;
+        min-height: 72px;
+        border-radius: 9px;
+        border: 1px solid #ccd8de;
+        padding: 9px;
+        font-size: 14px;
+        resize: vertical;
+      }
+      .logrow {
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid #e9edf0;
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .logrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-top: 5px;
+        background: #7f9aaa;
+        flex: none;
+      }
+      .logrow small {
+        display: block;
+        color: var(--sub);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: #123a4a;
+        color: white;
+        padding: 11px 16px;
+        border-radius: 9px;
+        box-shadow: 0 4px 20px #11304233;
+        z-index: 20;
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0.75;
+          transform: translateX(9px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      :root {
+        --ink: #1b2e41;
+        --sub: #576b7c;
+        --nav: #102439;
+        --page: #f3f5f7;
+        --line: #d8e0e6;
+        --rail: 204px;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      body {
+        background: var(--page);
+        min-width: 1000px;
+      }
+      .rail {
+        position: fixed;
+        z-index: 4;
+        inset: 0 auto 0 0;
+        width: var(--rail);
+        display: flex;
+        flex-direction: column;
+        color: #e8eff5;
+        background: linear-gradient(
+          152deg,
+          #132b43 0%,
+          #102337 55%,
+          #0e2032 100%
+        );
+        border-right: 1px solid #263e51;
+      }
+      .rail-brand {
+        display: flex;
+        align-items: center;
+        padding: 26px 23px 19px;
+      }
+      .rail-brand img {
+        width: 79px;
+        height: auto;
+        display: block;
+      }
+      .rail-module {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 18px 0;
+        margin: 0 18px 18px;
+        border-block: 1px solid #ffffff21;
+      }
+      .module-symbol {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 32px;
+        height: 34px;
+        color: #d0e0ed;
+        background: #23405a;
+        border: 1px solid #3b5267;
+        border-radius: 6px;
+      }
+      .module-symbol svg {
+        width: 18px;
+        height: 18px;
+      }
+      .rail-module strong {
+        font-size: 14px;
+        font-weight: 580;
+        letter-spacing: -0.01em;
+        line-height: 1.23;
+        color: #f4f6f8;
+      }
+      #nav {
+        display: grid;
+        gap: 5px;
+        padding: 0 10px;
+      }
+      .navitem {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 42px;
+        padding: 9px 13px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 520;
+        letter-spacing: 0.005em;
+        color: #becdda;
+        border-radius: 5px;
+      }
+      .navitem svg {
+        width: 17px;
+        height: 17px;
+      }
+      .navitem:hover {
+        background: #21384b;
+        color: white;
+      }
+      .navitem[aria-current="page"] {
+        background: #2c4155;
+        color: #fff;
+        font-weight: 620;
+      }
+      .navitem[aria-current="page"]:before {
+        content: "";
+        position: absolute;
+        inset: 9px auto 9px 0;
+        width: 3px;
+        background: #f48c4f;
+        border-radius: 2px;
+      }
+      .rail-account {
+        margin: auto 16px 0;
+        padding: 18px 0 21px;
+        border-top: 1px solid #ffffff21;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .operator {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 33px;
+        height: 33px;
+        border-radius: 7px;
+        border: 1px solid #536b7d;
+        background: #314a60;
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .rail-account strong,
+      .rail-account small {
+        display: block;
+      }
+      .rail-account strong {
+        font-size: 13px;
+        font-weight: 610;
+      }
+      .rail-account small {
+        font-size: 11px;
+        line-height: 1.4;
+        margin-top: 2px;
+        color: #acc1d1;
+      }
+      .desk {
+        margin-left: var(--rail);
+      }
+      .utility {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .utility-inner,
+      main {
+        width: min(100%, 1600px);
+        margin: auto;
+        padding-inline: clamp(22px, 2.8vw, 48px);
+      }
+      .utility-inner {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .utility-title {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 13px;
+        color: #5f7283;
+      }
+      .utility-title strong {
+        font-weight: 600;
+        color: #273e52;
+      }
+      .utility-title i {
+        font-style: normal;
+        color: #a7b6c2;
+      }
+      .searchtop {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        border: 1px solid #dbe2e7;
+        border-radius: 5px;
+        padding: 5px 10px;
+        background: #f9fafb;
+        font-size: 12.5px;
+        color: #4f6475;
+      }
+      .searchtop:hover {
+        background: #eef2f5;
+      }
+      .searchtop svg {
+        width: 14px;
+        height: 14px;
+      }
+      .searchtop kbd {
+        font: 11px monospace;
+        color: #658096;
+        border: 1px solid #d5dfe7;
+        border-radius: 3px;
+        width: 16px;
+        text-align: center;
+        margin-left: 18px;
+        background: white;
+      }
+      main {
+        padding-block: 24px 42px;
+      }
+      h1 {
+        font-size: clamp(29px, 2.6vw, 40px);
+        font-weight: 660;
+        line-height: 1.1;
+        letter-spacing: -0.051em;
+      }
+      h2 {
+        font-size: clamp(18px, 1.54vw, 24px);
+        font-weight: 650;
+        letter-spacing: -0.038em;
+      }
+      .pagehead {
+        margin-bottom: 18px;
+        min-height: 43px;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .btn,
+      select,
+      .searchbox,
+      .iconbtn,
+      .smallDialog input,
+      .detaildata textarea {
+        border-radius: 5px;
+      }
+      .btn {
+        min-height: 36px;
+        font-size: 13px;
+        font-weight: 570;
+      }
+      .btn.primary {
+        background: #193d59;
+        border-color: #193d59;
+      }
+      .btn.primary:hover {
+        background: #265372;
+      }
+      .card,
+      .kpi-strip {
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        box-shadow: 0 1px 2px #10283e06;
+      }
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: 1.12fr 1fr 1fr 1fr;
+        margin-bottom: 16px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .kpi {
+        position: relative;
+        padding: 16px 18px 14px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .kpi + .kpi {
+        border-left: 1px solid #dfe5ea;
+      }
+      .kpi-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 610;
+        color: #42596c;
+      }
+      .kpi-label svg {
+        width: 15px;
+        height: 15px;
+        color: #6b8192;
+      }
+      .kpi-number {
+        font-variant-numeric: tabular-nums;
+        font-weight: 635;
+        font-size: clamp(24px, 2.2vw, 36px);
+        letter-spacing: -0.052em;
+        line-height: 1;
+      }
+      .kpi-number small {
+        font-size: 0.64em;
+        font-weight: 550;
+        color: #516879;
+        letter-spacing: 0;
+      }
+      .kpi-foot {
+        display: flex;
+        align-items: center;
+        min-height: 17px;
+        font-size: 12px;
+        color: #607282;
+        line-height: 1.25;
+      }
+      .kpi-foot .comparison {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        font-size: 12px;
+        color: #607282;
+      }
+      .kpi-foot .comparison strong {
+        font-weight: 650;
+        font-size: 12px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        color: #315773;
+      }
+      .overview,
+      .chartgrid {
+        display: grid;
+        align-items: stretch;
+        grid-template-columns: minmax(0, 1.72fr) minmax(272px, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .sales-chart {
+        background: #142e47;
+        color: #f2f6fa;
+        border-color: #183751;
+        background-image: linear-gradient(112deg, #193850, #0f273f);
+      }
+      .sales-chart.pad,
+      .inbox {
+        padding: 17px 19px 12px;
+      }
+      .sales-chart .cardheader {
+        align-items: center;
+      }
+      .sales-chart h2,
+      .sales-chart .unit-label {
+        color: #f2f6fa;
+      }
+      .sales-chart .cardheader p {
+        margin-top: 3px;
+        color: #b6c9d8;
+        font-size: 12px;
+      }
+      .unit-label {
+        border: 1px solid #62778c;
+        border-radius: 4px;
+        padding: 3px 6px;
+        color: #c3d6e5;
+        font-size: 11px;
+        line-height: 1.2;
+      }
+      .sales-chart .chartbox {
+        margin-top: 7px;
+      }
+      .sales-chart .plot {
+        height: clamp(132px, 10vw, 166px);
+      }
+      .sales-chart .plot text {
+        fill: #c8d9e5;
+      }
+      .chartgridline {
+        stroke: #496178;
+        stroke-opacity: 0.78;
+      }
+      .chartprev {
+        stroke: #9aaec2;
+      }
+      .chartcurrent {
+        stroke: #ffac72;
+      }
+      .chartpoint {
+        fill: #ffae72;
+        stroke: #17354d;
+      }
+      .sales-chart .cardfoot {
+        border-color: #395269;
+        padding-top: 9px;
+        margin-top: 4px;
+      }
+      .sales-chart .cardfoot small,
+      .sales-chart .legend {
+        color: #c1d1de;
+      }
+      .sales-chart .legend i {
+        background: #ffac72;
+      }
+      .sales-chart .legend .prev {
+        background: none;
+        border-color: #a5b7c9;
+      }
+      .inbox .cardtitle {
+        min-height: 28px;
+      }
+      .taskcount {
+        border-radius: 5px;
+        color: #8a5429;
+        border-color: #e6ccae;
+        background: #fff5e9;
+        font-weight: 620;
+      }
+      .queuelist {
+        margin-top: 6px;
+      }
+      .queue {
+        gap: 9px;
+        min-height: 45px;
+        padding: 7px 0;
+      }
+      .qicon {
+        width: 28px;
+        height: 30px;
+        border-radius: 5px;
+        border: 1px solid #dce5ec;
+        background: #f0f4f7 !important;
+        color: #456078 !important;
+      }
+      .qname {
+        flex: 1;
+        min-width: 0;
+      }
+      .qname b,
+      .qname small {
+        display: block;
+      }
+      .qname b {
+        font-size: 13px;
+        font-weight: 640;
+        letter-spacing: -0.009em;
+      }
+      .qname small {
+        color: #607282;
+        font-size: 11.5px;
+        margin-top: 2px;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      .queue:hover .qname {
+        text-decoration: none;
+      }
+      .queue:hover b {
+        text-decoration: underline;
+      }
+      .queue strong {
+        font-size: 17px;
+        color: #243e53;
+        font-variant-numeric: tabular-nums;
+      }
+      .inbox-link {
+        margin-top: 5px;
+        background: #f2f5f7;
+        border: 1px solid #dce3e9;
+        border-radius: 5px;
+        min-height: 29px;
+      }
+      .inbox-link:hover {
+        background: #e4ecf1;
+      }
+      .tabletitle,
+      .tablehead {
+        padding: 15px 18px;
+      }
+      th {
+        background: #edf2f5;
+        color: #465e70;
+        font-size: 12px;
+        letter-spacing: 0.006em;
+      }
+      th,
+      td {
+        padding-block: 9px;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 18px;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 18px;
+      }
+      .orderlink {
+        color: #2a5573;
+        font-size: 13px;
+        font-weight: 630;
+      }
+      .personcell b {
+        font-weight: 570;
+      }
+      .cellsub,
+      .personcell small {
+        color: #657886;
+      }
+      .badge {
+        border-radius: 4px;
+        font-weight: 580;
+        padding: 3px 7px;
+      }
+      .badge.ok {
+        color: #24694e;
+        background: #e8f4ed;
+      }
+      .badge.wait {
+        color: #84571c;
+        background: #fff2d9;
+      }
+      .badge.issue {
+        color: #934a40;
+        background: #f9e9e6;
+      }
+      .detailhead {
+        background: #15334c;
+      }
+      .detailhead h2 {
+        font-variant-numeric: tabular-nums;
+      }
+      .tabs {
+        border-radius: 5px;
+        background: #edf2f5;
+      }
+      .tab {
+        border-radius: 3px;
+      }
+      .drawer .flowicon,
+      .drawer .complete .flowicon {
+        border-radius: 5px;
+      }
+      .smallDialog {
+        border-radius: 10px;
+      }
+      .detailbody .primary {
+        min-height: 38px;
+      }
+      .stat-grid {
+        gap: 14px;
+      }
+      .stat:first-child {
+        background: #fff;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      .stat:first-child span {
+        color: #475c70;
+      }
+      .stat {
+        padding: 16px 18px;
+      }
+      .stat strong {
+        font-size: 30px;
+      }
+      .reportgrid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(275px, 1fr);
+      }
+      .ring > span {
+        background: white;
+      }
+      .ring {
+        background: conic-gradient(
+          #255575 0 var(--split),
+          #d98b52 var(--split) 100%
+        );
+      }
+      .swatch.s1 {
+        background: #d98b52;
+      }
+      @media (min-width: 1600px) {
+        :root {
+          --rail: 222px;
+        }
+        .kpi {
+          padding: 19px 22px;
+        }
+        .utility-inner {
+          height: 62px;
+        }
+        .queue {
+          padding-block: 10px;
+        }
+      }
+      @media (max-width: 1170px) {
+        :root {
+          --rail: 169px;
+        }
+        .rail-brand {
+          padding-left: 18px;
+        }
+        .rail-module {
+          margin-inline: 13px;
+        }
+        .utility-inner,
+        main {
+          padding-inline: 18px;
+        }
+        .kpi {
+          padding: 14px 12px 12px;
+        }
+        .kpi-label {
+          font-size: 12px;
+        }
+        .overview,
+        .chartgrid {
+          grid-template-columns: minmax(0, 1.5fr) minmax(255px, 1fr);
+          gap: 12px;
+        }
+        .rail-account {
+          margin-inline: 10px;
+          gap: 6px;
+        }
+        .rail-account small {
+          font-size: 10px;
+        }
+        .sales-chart.pad,
+        .inbox {
+          padding: 14px 14px 10px;
+        }
+        .qname b {
+          font-size: 13px;
+        }
+        .qicon {
+          width: 25px;
+        }
+        .reportgrid {
+          grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+        }
+        .filters {
+          flex-wrap: wrap;
+        }
+        .searchbox {
+          min-width: 165px;
+        }
+        .largevalue {
+          font-size: 30px;
+        }
+      }
+
+      .amount-note {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.3;
+        font-weight: 500;
+        color: var(--sub);
+        white-space: normal;
+      }
+      .filters {
+        flex-wrap: wrap;
+      }
+      .custom-values {
+        border-top: 1px solid var(--line);
+        padding: 0 18px;
+      }
+      .custom-values summary {
+        cursor: pointer;
+        color: var(--navy);
+        font-weight: 650;
+        font-size: 14px;
+        padding: 13px 0;
+      }
+      .custom-values[open] {
+        padding-bottom: 12px;
+      }
+      .smallheading,
+      .qr-row-head,
+      .qr-row-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .smallheading h3 {
+        margin: 0;
+      }
+      .delivery-panel {
+        margin-top: 18px;
+      }
+      .delivery-panel > p {
+        margin: 6px 0 15px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .qr-list {
+        margin: 14px 0 24px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        list-style: none;
+        overflow: hidden;
+      }
+      .qr-list li {
+        padding: 12px 15px;
+        background: #fff;
+      }
+      .qr-list li + li {
+        border-top: 1px solid var(--line);
+      }
+      .qr-row-head b {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: #344e65;
+      }
+      .qr-row-body {
+        margin-top: 7px;
+      }
+      .qr-row-body > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .qr-row-body strong,
+      .qr-row-body small {
+        display: block;
+        font-size: 14px;
+      }
+      .qr-row-body small {
+        color: var(--sub);
+        margin-top: 3px;
+      }
+      .qr-action {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .drawer .kv dd,
+      .logrow > div {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir al contenido</a>
+    <aside class="rail">
+      <div class="rail-brand">
+        <img
+          alt="Delta"
+          src="data:image/png;base64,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"
+        />
+      </div>
+      <div class="rail-module">
+        <span class="module-symbol" data-ic="qr"></span
+        ><strong>Certificados<br />digitales</strong>
+      </div>
+      <nav aria-label="Navegación principal" id="nav"></nav>
+      <div class="rail-account">
+        <span class="operator" aria-hidden="true">OP</span>
+        <div>
+          <strong>Operaciones</strong><small>Petróleos Delta · Panamá</small>
+        </div>
+      </div>
+    </aside>
+    <div class="desk">
+      <header class="utility">
+        <div class="utility-inner">
+          <span class="utility-title"
+            >Administración <i aria-hidden="true">/</i>
+            <strong id="breadcrumb">Resumen</strong></span
+          >
+          <button
+            id="searchTop"
+            class="searchtop"
+            aria-label="Buscar un pedido"
+          >
+            <span data-ic="search"></span>Buscar pedido<kbd>/</kbd>
+          </button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="heading"></div>
+        <div id="content"></div>
+      </main>
+    </div>
+    <dialog id="drawer" class="drawer" aria-labelledby="detailTitle">
+      <div id="details"></div>
+    </dialog>
+    <dialog id="rangeDlg" class="smallDialog" aria-labelledby="rangeTitle">
+      <form id="rangeForm">
+        <div class="modalhead">
+          <h2 id="rangeTitle">Período del informe</h2>
+          <button
+            type="button"
+            data-close="rangeDlg"
+            aria-label="Cerrar"
+            class="iconbtn"
+          >
+            ×
+          </button>
+        </div>
+        <div class="presets" id="quickRanges"></div>
+        <div class="twodates">
+          <label>Desde<input id="fromDate" type="date" required /></label
+          ><label>Hasta<input id="toDate" type="date" required /></label>
+        </div>
+        <p class="muted" id="rangeMsg" role="status"></p>
+        <button class="btn primary">Aplicar período</button>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const esc = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const icons = {
+        grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+        order: '<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6"/>',
+        box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zm0 0 9 5 9-5m-9 5v9M7 5l9 5"/>',
+        chart: '<path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/>',
+        book: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16m3-11h6m-6 4h5"/>',
+        history: '<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/>',
+        wallet:
+          '<path d="M20 7H5a2 2 0 0 1 0-4h12v4M4 6v13a1 1 0 0 0 1 1h15V7M20 11h-5v5h5"/><path d="M17 13.5h.1"/>',
+        ticket:
+          '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zm12 2v2m0 2v2m0 2v2"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+        search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>',
+        pin: '<path d="M18 10c0 5-6 10-6 10S6 15 6 10a6 6 0 0 1 12 0z"/><circle cx="12" cy="10" r="1.6"/>',
+        cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+        down: '<path d="m7 10 5 5 5-5"/>',
+        export: '<path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',
+        right: '<path d="m9 5 7 7-7 7"/>',
+        left: '<path d="m15 5-7 7 7 7"/>',
+        check: '<path d="m4 12 5 5L20 6"/>',
+        sync: '<path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/>',
+        mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+        qr: '<path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3h3m0-6v2m-9-1v4m3 2v2m4-1h2"/>',
+        credit:
+          '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
+        alert: '<path d="m12 3 10 17H2zM12 9v5m0 2.5v.5"/>',
+        store:
+          '<path d="M4 10v10h16V10M3 10l2-6h14l2 6c-1 3-4 3-5 0-1 3-4 3-5 0-1 3-4 3-5 0zm6 10v-5h5v5"/>',
+        person: '<circle cx="12" cy="8" r="3"/><path d="M4 20c0-7 16-7 16 0"/>',
+        close: '<path d="m6 6 12 12M18 6 6 18"/>',
+        list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/>',
+        activity: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+      };
+      const ic = (k) =>
+        '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">' +
+        (icons[k] || "") +
+        "</svg>";
+      const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }),
+        cash = new Intl.NumberFormat("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      const num = (n) => fmt.format(n),
+        money = (n) => "B/. " + cash.format(n),
+        shortMoney = (n) => "B/. " + num(n);
+      const DAY = 86400000,
+        tz = "America/Panama";
+      const anchor = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: tz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+      const isoDay = (iso, n) =>
+        new Date(Date.parse(iso + "T12:00:00Z") + n * DAY)
+          .toISOString()
+          .slice(0, 10);
+      const days = (a, b) =>
+        Math.round((Date.parse(b) - Date.parse(a)) / DAY) + 1;
+      const displayDate = (iso, year = false) =>
+        new Intl.DateTimeFormat("es-PA", {
+          day: "2-digit",
+          month: "short",
+          ...(year ? { year: "numeric" } : {}),
+          timeZone: "UTC",
+        })
+          .format(new Date(iso + "T12:00:00Z"))
+          .replace(/\./g, "");
+      const dateOnly = (ts) =>
+        new Date(ts - 5 * 3600000).toISOString().slice(0, 10);
+      const time = (ts) =>
+        new Intl.DateTimeFormat("es-PA", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: tz,
+        }).format(ts);
+      const when = (ts) => displayDate(dateOnly(ts)) + " · " + time(ts);
+      const periods = { 1: "Hoy", 7: "7 días", 30: "30 días", 90: "90 días" };
+      const seedOld = isoDay(anchor, -184);
+      const profiles = [
+        ["Isabel Navarro", "N"],
+        ["Logística Bahía Azul", "J"],
+        ["Mateo Ríos", "N"],
+        ["Servicios Altamar", "J"],
+        ["Daniela Vega", "N"],
+        ["Grupo Coral Norte", "J"],
+        ["Valeria Méndez", "N"],
+        ["Distribuidora Cerro Verde", "J"],
+        ["Andrés Castillo", "N"],
+        ["Inversiones Costa Clara", "J"],
+        ["Mariana Solís", "N"],
+        ["Flota Costa Norte", "J"],
+        ["Sofía Ortega", "N"],
+        ["Suministros El Faro", "J"],
+        ["Pablo Moreno", "N"],
+        ["Transportes Loma Alta", "J"],
+      ];
+      const denominations = [10, 20, 50];
+      const payName = { card: "Tarjeta", yappy: "Yappy" };
+      const queues = {
+        register: {
+          title: "Registrar compras",
+          info: "Pago aprobado en Banco General",
+          icon: "sync",
+          tone: "plum",
+        },
+        confirmation: {
+          title: "Confirmar compras",
+          info: "Primer correo al comprador",
+          icon: "mail",
+          tone: "blue",
+        },
+        sendqr: {
+          title: "Enviar certificados",
+          info: "Entrega del QR por correo",
+          icon: "qr",
+          tone: "amber",
+        },
+      };
+      const giftContacts = [
+        { name: "Ana Torres", email: "ana.torres@example.com" },
+        { name: "Luis Vega", email: "luis.vega@example.com" },
+        { name: "Elena Ruiz", email: "elena.ruiz@example.com" },
+        { name: "Carlos Díaz", email: "carlos.diaz@example.com" },
+      ];
+      function samplePurchases(base, dayKey) {
+        const gift = (index) =>
+          giftContacts[(dayKey + index) % giftContacts.length];
+        const make = (suffix, opts) => ({
+          ...base,
+          id: base.id.slice(0, -3) + suffix,
+          ...opts,
+          total: opts.qty * opts.denomination,
+        });
+        const customValues = [35, 75, 125, 50, 60];
+        const n = customValues[dayKey % customValues.length];
+        const multi = make("801", {
+          qty: 3,
+          denomination: n,
+          amountMode: "custom",
+          deliveryMode: "each",
+          recipients: [gift(0), gift(1), gift(2)],
+          pay: "paid",
+          reg: "ok",
+          mail: "sent",
+        });
+        multi.qrStates =
+          base.date >= isoDay(anchor, -2)
+            ? ["sent", "failed", "queued"]
+            : ["sent", "sent", "sent"];
+        multi.delivery = deliveryState(multi.qrStates);
+        const personal = dayKey % 2 === 0;
+        const other = make("802", {
+          qty: 2,
+          denomination: personal ? 45 : 20,
+          amountMode: personal ? "custom" : "preset",
+          deliveryMode: personal ? "self" : "one",
+          recipients: personal ? [] : [gift(3)],
+          delivery: base.delivery,
+        });
+        return [multi, other];
+      }
+      function makeData() {
+        const rows = [];
+        for (let d = 0; d < 185; d++) {
+          const date = isoDay(anchor, -d);
+          const dayKey = Math.abs(
+            (Date.parse(date) - Date.UTC(2026, 10, 27)) / DAY,
+          );
+          const daily = 3 + ((dayKey * 13 + Math.floor(dayKey / 4) * 7) % 8);
+          for (let j = 0; j < daily; j++) {
+            const h = dayKey * 337 + j * 97 + 7,
+              id =
+                "DC-" +
+                date.slice(2).replaceAll("-", "") +
+                "-" +
+                String(j + 1).padStart(3, "0");
+            const idx = (dayKey * 3 + j * 5 + 2) % profiles.length,
+              [name, kind] = profiles[idx];
+            // Conservar los identificadores asignados a certificados digitales en el historial original.
+            if (h % 6 === 0 || (j === 2 && dayKey % 4 === 0)) continue;
+            const minute = 8 * 60 + ((j * 71 + dayKey * 9) % 575);
+            const ts = Date.parse(date + "T00:00:00-05:00") + minute * 60000;
+            if (ts > Date.now()) continue;
+            const pay =
+              h % 17 === 0
+                ? "declined"
+                : h % 13 === 0 && d < 3
+                  ? "pending"
+                  : "paid";
+            const reg =
+              pay !== "paid"
+                ? "blocked"
+                : d < 6 && h % 8 === 0
+                  ? "failed"
+                  : d < 2 && h % 9 === 0
+                    ? "pending"
+                    : "ok";
+            let mail =
+              reg !== "ok" ? "hold" : d < 5 && h % 11 === 0 ? "failed" : "sent";
+            let delivery =
+              reg !== "ok"
+                ? "hold"
+                : d < 2 && h % 4 === 0
+                  ? "queued"
+                  : d < 6 && h % 19 === 0
+                    ? "failed"
+                    : "sent";
+            if (d === 0 && j === 0 && reg === "ok") {
+              mail = "sent";
+              delivery = "queued";
+            }
+            if (mail === "failed" && delivery === "sent") delivery = "queued";
+            const denomination =
+                denominations[(Math.floor(h / 3) + dayKey) % 3],
+              qty =
+                1 +
+                ((h * 3 + (kind === "J" ? 9 : 0)) % (kind === "J" ? 28 : 6));
+            rows.push({
+              id,
+              ts,
+              date,
+              name,
+              kind,
+              doc: (kind === "J" ? "RUC-" : "CED-") + "F" + String(1001 + idx),
+              email:
+                "compras." + String(idx + 1).padStart(2, "0") + "@example.com",
+              denomination,
+              qty,
+              total: qty * denomination,
+              method: h % 5 < 2 ? "yappy" : "card",
+              pay,
+              reg,
+              mail,
+              delivery,
+              notes: [],
+            });
+          }
+        }
+        const dates = new Map();
+        for (const row of rows)
+          if (!dates.has(row.date)) dates.set(row.date, row);
+        for (const base of dates.values()) {
+          const dayKey = Math.floor(Date.parse(base.date) / DAY);
+          rows.push(...samplePurchases(base, dayKey));
+        }
+        return rows.sort((a, b) => b.ts - a.ts || b.id.localeCompare(a.id));
+      }
+      function amountKind(o) {
+        return (
+          o.amountMode ||
+          (denominations.includes(o.denomination) ? "preset" : "custom")
+        );
+      }
+      const amountLabel = (o) =>
+        amountKind(o) === "custom" ? "Personalizado" : "Recomendado";
+      const giftOrder = (o) =>
+        o.deliveryMode === "one" || o.deliveryMode === "each";
+      const deliveryLabel = (o) =>
+        o.deliveryMode === "each"
+          ? "Regalo individual"
+          : o.deliveryMode === "one"
+            ? "Regalo a una persona"
+            : "Para el comprador";
+      function contact(o, i) {
+        if (!giftOrder(o)) return { name: o.name, email: o.email };
+        return (
+          o.recipients?.[o.deliveryMode === "each" ? i : 0] || {
+            name: "Sin indicar",
+            email: "",
+          }
+        );
+      }
+      const contacts = (o) =>
+        giftOrder(o) ? o.recipients || [] : [contact(o, 0)];
+      const states = (o) => o.qrStates || Array(o.qty).fill(o.delivery);
+      function deliveryState(list) {
+        if (list.every((v) => v === "sent")) return "sent";
+        if (list.some((v) => v === "sent")) return "partial";
+        if (list.includes("failed")) return "failed";
+        if (list.includes("queued")) return "queued";
+        return "hold";
+      }
+      const sentCount = (o) => states(o).filter((v) => v === "sent").length;
+      const qrLabel = (v) =>
+        ({
+          hold: "En espera",
+          queued: "Por enviar",
+          failed: "Error de envío",
+          sent: "Enviado",
+          partial: "Envío parcial",
+        })[v] || "En espera";
+      const orders = makeData(),
+        byId = new Map(orders.map((o) => [o.id, o]));
+      const seeds = new Map(
+        orders.map(({ id, reg, mail, delivery }) => [
+          id,
+          { reg, mail, delivery },
+        ]),
+      );
+      const storageKey = "delta-operaciones-certificados-v1";
+      let memory = { changes: {}, events: [] },
+        persistent = true;
+      try {
+        const old = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (old && typeof old.changes === "object" && Array.isArray(old.events))
+          memory = old;
+      } catch {
+        persistent = false;
+      }
+      for (const o of orders) {
+        const saved = memory.changes[o.id];
+        if (!saved) continue;
+        if (saved.seed) seeds.set(o.id, saved.seed);
+        for (const k of ["reg", "mail", "delivery", "pay"])
+          if (saved[k] !== undefined) o[k] = saved[k];
+        if (Array.isArray(saved.qrStates) && saved.qrStates.length === o.qty)
+          o.qrStates = saved.qrStates.slice();
+        else if (saved.delivery) delete o.qrStates;
+        if (o.qrStates) o.delivery = deliveryState(o.qrStates);
+      }
+      function persist() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(memory));
+          return true;
+        } catch {
+          persistent = false;
+          return false;
+        }
+      }
+      const names = {
+        home: "Resumen",
+        orders: "Pedidos",
+        stats: "Estadísticas",
+        log: "Actividad",
+      };
+      const s = {
+        page: "home",
+        from: isoDay(anchor, -29),
+        to: anchor,
+        query: "",
+        status: "",
+        method: "",
+        queue: "",
+        amount: "",
+        recipient: "",
+        tab: "all",
+        pg: 1,
+        open: null,
+        detailTab: "summary",
+      };
+      const dateRange = () =>
+        displayDate(s.from) + " – " + displayDate(s.to, true);
+      const payStatus = (o) =>
+        ({ paid: "Aprobado", pending: "Pendiente", declined: "Rechazado" })[
+          o.pay
+        ];
+      const regStatus = (o) =>
+        ({
+          ok: "Registrado",
+          failed: "Error de registro",
+          pending: "Pendiente",
+          blocked: "En espera del pago",
+        })[o.reg];
+      const delStatus = (o) => qrLabel(o.delivery);
+      const confStatus = (o) =>
+        ({
+          sent: "Enviada",
+          failed: "Error de correo",
+          hold: "En espera",
+          queued: "Por enviar",
+        })[o.mail];
+      function overdue(o) {
+        return (
+          o.pay === "paid" &&
+          o.delivery !== "sent" &&
+          Date.now() > o.ts + 3600000
+        );
+      }
+      function nextTask(o) {
+        if (o.pay !== "paid") return "";
+        if (o.reg !== "ok") return "register";
+        if (o.mail !== "sent") return "confirmation";
+        return o.delivery === "sent" ? "" : "sendqr";
+      }
+      function statusOf(o) {
+        if (o.pay === "declined") return ["Pago rechazado", "issue"];
+        if (o.pay === "pending") return ["Pago pendiente", "wait"];
+        const task = nextTask(o);
+        if (task === "register") return ["Registro pendiente", "wait"];
+        if (task === "confirmation")
+          return [
+            o.mail === "failed" ? "Error de correo" : "Por confirmar",
+            "wait",
+          ];
+        if (task === "sendqr" && o.delivery === "partial")
+          return ["QR enviados · " + sentCount(o) + "/" + o.qty, "wait"];
+        if (task === "sendqr")
+          return [
+            o.delivery === "failed" ? "Error de envío" : "QR por enviar",
+            o.delivery === "failed" ? "issue" : "wait",
+          ];
+        return ["QR enviado", "ok"];
+      }
+      const badge = (label, style = "neutral") =>
+        '<span class="badge ' +
+        style +
+        '"><i aria-hidden="true"></i>' +
+        esc(label) +
+        "</span>";
+      function eventList(o) {
+        const next = (min) => Math.min(Date.now(), o.ts + min * 60000);
+        const items = [
+          { ts: o.ts, txt: "Pedido recibido", actor: "Comercio electrónico" },
+        ];
+        const original = seeds.get(o.id);
+        if (o.pay !== "pending")
+          items.push({
+            ts: next(1),
+            txt:
+              "Pago " +
+              (o.pay === "paid" ? "aprobado" : "rechazado") +
+              " · " +
+              payName[o.method],
+            actor: "Banco General",
+          });
+        if (original.reg === "ok" || original.reg === "failed")
+          items.push({
+            ts: next(2),
+            txt:
+              original.reg === "ok"
+                ? "Compra registrada"
+                : "Registro pendiente de reintento",
+            actor: "Delta Card",
+          });
+        if (original.mail === "sent" || original.mail === "failed")
+          items.push({
+            ts: next(3),
+            txt:
+              original.mail === "sent"
+                ? "Confirmación de compra enviada"
+                : "Error en el correo de confirmación",
+            actor: "Notificaciones",
+          });
+        if (original.delivery === "sent" || original.delivery === "failed")
+          items.push({
+            ts: next(original.delivery === "sent" ? 23 : 28),
+            txt:
+              original.delivery === "sent"
+                ? "Correo con QR enviado"
+                : "Error de envío de certificados",
+            actor: "Notificaciones",
+          });
+        if (original.delivery === "partial")
+          items.push({
+            ts: next(23),
+            txt: "Entrega parcial de certificados QR",
+            actor: "Notificaciones",
+          });
+        return items
+          .concat(memory.events.filter((x) => x.id === o.id))
+          .sort((a, b) => b.ts - a.ts);
+      }
+
+      const inRange = (from = s.from, to = s.to) =>
+        orders.filter((o) => o.date >= from && o.date <= to);
+      const summarize = (rows) => {
+        const approved = rows.filter((o) => o.pay === "paid");
+        const revenue = approved.reduce((a, o) => a + o.total, 0),
+          units = approved.reduce((a, o) => a + o.qty, 0);
+        return {
+          approved,
+          revenue,
+          units,
+          orders: rows.length,
+          avg: approved.length ? revenue / approved.length : 0,
+        };
+      };
+      const methodHTML = (o) =>
+        '<span class="method">' +
+        (o.method === "card"
+          ? ic("credit") + "Tarjeta"
+          : '<span class="yp">Yappy</span>') +
+        "</span>";
+      const norm = (t) =>
+        String(t)
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      const opts = (data, current) =>
+        data
+          .map(
+            ([val, label]) =>
+              '<option value="' +
+              esc(val) +
+              '" ' +
+              (val === current ? "selected" : "") +
+              ">" +
+              esc(label) +
+              "</option>",
+          )
+          .join("");
+      const btn = (text, act, icon = "", style = "btn") =>
+        '<button class="' +
+        style +
+        '" data-action="' +
+        act +
+        '">' +
+        (icon ? ic(icon) : "") +
+        esc(text) +
+        "</button>";
+      const link = (o) =>
+        '<button class="orderlink" data-detail="' +
+        esc(o.id) +
+        '">' +
+        esc(o.id) +
+        "</button>";
+      const ref = (o) =>
+        o.pay === "paid"
+          ? (o.method === "card" ? "BG-" : "YP-") +
+            o.id.slice(3).replace("-", "")
+          : "";
+      const plural = (n, one, many) => num(n) + " " + (n === 1 ? one : many);
+      const pages = [
+        ["home", "Resumen", "grid"],
+        ["orders", "Pedidos", "order"],
+        ["stats", "Estadísticas", "chart"],
+      ];
+      function renderNav() {
+        $("breadcrumb").textContent = names[s.page];
+        $("nav").innerHTML = pages
+          .map(
+            ([id, title, icon]) =>
+              '<button class="navitem" data-page="' +
+              id +
+              '" ' +
+              (s.page === id || (id === "orders" && s.page === "log")
+                ? 'aria-current="page"'
+                : "") +
+              ">" +
+              ic(icon) +
+              title +
+              "</button>",
+          )
+          .join("");
+      }
+      function header() {
+        const title = {
+          home: "Resumen operativo",
+          orders: "Pedidos",
+          stats: "Estadísticas de ventas",
+          log: "Actividad de pedidos",
+        }[s.page];
+        const selector =
+          '<button class="btn datebutton" data-action="range" aria-label="Cambiar período">' +
+          ic("cal") +
+          "<span>" +
+          dateRange() +
+          "</span>" +
+          ic("down") +
+          "</button>";
+        $("heading").innerHTML =
+          '<div class="pagehead"><h1>' +
+          title +
+          '</h1><div class="actions">' +
+          selector +
+          btn("Exportar CSV", "export", "export", "btn primary") +
+          "</div></div>";
+      }
+      function deltaCompare(current) {
+        const length = days(s.from, s.to),
+          start = isoDay(s.from, -length);
+        const prior = summarize(inRange(start, isoDay(s.from, -1))).revenue;
+        if (start < seedOld || !prior)
+          return '<span class="comparison">Total del período seleccionado</span>';
+        const pct = ((current - prior) / prior) * 100;
+        const sign = pct === 0 ? "" : pct > 0 ? "+" : "−";
+        return (
+          '<div class="comparison"><strong>' +
+          sign +
+          Math.abs(pct).toLocaleString("es-PA", {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }) +
+          "%</strong><span>vs. período anterior</span></div>"
+        );
+      }
+      function indicators(rows) {
+        const m = summarize(rows);
+        const delivered = m.approved.reduce((qty, o) => qty + sentCount(o), 0);
+        const percent = m.units ? Math.round((100 * delivered) / m.units) : 0;
+        const entries = [
+          [
+            "Ventas aprobadas",
+            "wallet",
+            "<small>B/.</small> " + num(m.revenue),
+            deltaCompare(m.revenue),
+          ],
+          [
+            "Pedidos recibidos",
+            "order",
+            num(m.orders),
+            "<span>" +
+              plural(m.approved.length, "pago aprobado", "pagos aprobados") +
+              "</span>",
+          ],
+          [
+            "Certificados vendidos",
+            "ticket",
+            num(m.units),
+            "<span>Unidades con pago aprobado</span>",
+          ],
+          [
+            "QR enviados",
+            "qr",
+            num(delivered),
+            "<span>" + percent + "% de los vendidos</span>",
+          ],
+        ];
+        return (
+          '<section class="kpi-strip" aria-label="Indicadores del período">' +
+          entries
+            .map(
+              ([title, icon, value, foot]) =>
+                '<article class="kpi"><div class="kpi-label"><span>' +
+                title +
+                "</span>" +
+                ic(icon) +
+                '</div><strong class="kpi-number">' +
+                value +
+                '</strong><div class="kpi-foot">' +
+                foot +
+                "</div></article>",
+            )
+            .join("") +
+          "</section>"
+        );
+      }
+      function inbox(rows) {
+        const tally = { register: 0, confirmation: 0, sendqr: 0 };
+        for (const o of rows) {
+          const t = nextTask(o);
+          if (t) tally[t]++;
+        }
+        const count = Object.values(tally).reduce((a, b) => a + b, 0);
+        return (
+          '<section class="card inbox"><div class="cardtitle"><h2>Gestiones pendientes</h2><span class="taskcount">' +
+          plural(count, "pedido", "pedidos") +
+          '</span></div><div class="queuelist">' +
+          Object.entries(queues)
+            .map(
+              ([key, q]) =>
+                '<button class="queue" data-queue="' +
+                key +
+                '"><span class="qicon ' +
+                q.tone +
+                '">' +
+                ic(q.icon) +
+                '</span><span class="qname"><b>' +
+                q.title +
+                "</b><small>" +
+                q.info +
+                "</small></span><strong>" +
+                num(tally[key]) +
+                "</strong>" +
+                ic("right") +
+                "</button>",
+            )
+            .join("") +
+          "</div>" +
+          btn("Abrir pendientes", "pending", "", "inbox-link") +
+          "</section>"
+        );
+      }
+      function buyerCell(o) {
+        return (
+          '<div class="personcell"><span><b>' +
+          esc(o.name) +
+          "</b><small>" +
+          (o.kind === "J" ? "Empresa" : "Persona natural") +
+          (giftOrder(o) ? " · Regalo" : "") +
+          "</small></span></div>"
+        );
+      }
+      function table(rows) {
+        const header = [
+          "Pedido",
+          "Comprador",
+          "Estado",
+          "Medio de pago",
+          "Total",
+        ];
+        return (
+          '<div class="tablewrap"><table><thead><tr>' +
+          header.map((h) => "<th>" + h + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (o) =>
+                '<tr data-open="' +
+                o.id +
+                '"><td>' +
+                link(o) +
+                '<small class="cellsub">' +
+                when(o.ts) +
+                "</small></td><td>" +
+                buyerCell(o) +
+                "</td><td>" +
+                badge(...statusOf(o)) +
+                "</td><td>" +
+                methodHTML(o) +
+                '</td><td class="money">' +
+                money(o.total) +
+                (amountKind(o) === "custom"
+                  ? '<small class="amount-note">' +
+                    o.qty +
+                    " × " +
+                    shortMoney(o.denomination) +
+                    " · Personalizado</small>"
+                  : "") +
+                "</td></tr>",
+            )
+            .join("") +
+          "</tbody></table></div>" +
+          (!rows.length
+            ? '<div class="empty">' +
+              ic("search") +
+              "<strong>Sin pedidos en esta selección</strong><p>Prueba otro período o cambia los filtros.</p></div>"
+            : "")
+        );
+      }
+      function home(rows) {
+        return (
+          indicators(rows) +
+          '<div class="overview">' +
+          chart(rows) +
+          inbox(rows) +
+          '</div><section class="card"><div class="cardtitle tabletitle"><div><h2>Últimos pedidos</h2></div>' +
+          btn("Ver todos los pedidos", "allOrders", "", "textbtn") +
+          "</div>" +
+          table(rows.slice(0, 5)) +
+          "</section>"
+        );
+      }
+      function resetFilters() {
+        Object.assign(s, {
+          query: "",
+          status: "",
+          method: "",
+          queue: "",
+          amount: "",
+          recipient: "",
+          tab: "all",
+          pg: 1,
+        });
+      }
+      function go(page) {
+        s.page = page;
+        resetFilters();
+        render();
+        window.scrollTo(0, 0);
+      }
+      function filtered(rows) {
+        const q = norm(s.query.trim());
+        return rows
+          .filter((o) => {
+            const task = nextTask(o);
+            if (
+              (s.tab === "pending" && !task) ||
+              (s.tab === "sent" && o.delivery !== "sent")
+            )
+              return false;
+            if (
+              (s.queue === "late" && !overdue(o)) ||
+              (s.queue && s.queue !== "late" && s.queue !== task)
+            )
+              return false;
+            if (
+              (s.status && s.status !== o.pay) ||
+              (s.method && s.method !== o.method)
+            )
+              return false;
+            if (
+              (s.amount && amountKind(o) !== s.amount) ||
+              (s.recipient && giftOrder(o) !== (s.recipient === "gift"))
+            )
+              return false;
+            return (
+              !q ||
+              norm(
+                [
+                  o.id,
+                  o.doc,
+                  o.name,
+                  o.email,
+                  ref(o),
+                  ...contacts(o).flatMap((c) => [c.name, c.email]),
+                ].join(" "),
+              ).includes(q)
+            );
+          })
+          .sort((a, b) =>
+            s.tab === "pending"
+              ? Number(overdue(b)) - Number(overdue(a)) || a.ts - b.ts
+              : 0,
+          );
+      }
+      const selectFilter = (key, label, items) =>
+        '<label><span class="sr">' +
+        label +
+        '</span><select data-filter="' +
+        key +
+        '" aria-label="' +
+        label +
+        '">' +
+        opts(items, s[key]) +
+        "</select></label>";
+      function pageBar(count) {
+        const pages = Math.max(1, Math.ceil(count / 10));
+        return (
+          '<div class="pager"><span>' +
+          (count
+            ? "Mostrando " +
+              ((s.pg - 1) * 10 + 1) +
+              "–" +
+              Math.min(s.pg * 10, count) +
+              " de " +
+              num(count)
+            : "0 resultados") +
+          '</span><div><button class="iconbtn" data-action="prev" aria-label="Página anterior" ' +
+          (s.pg === 1 ? "disabled" : "") +
+          ">" +
+          ic("left") +
+          "</button><span>" +
+          s.pg +
+          " / " +
+          pages +
+          '</span><button class="iconbtn" data-action="next" aria-label="Página siguiente" ' +
+          (s.pg >= pages ? "disabled" : "") +
+          ">" +
+          ic("right") +
+          "</button></div></div>"
+        );
+      }
+      function paginate(list) {
+        s.pg = Math.min(
+          Math.max(1, s.pg),
+          Math.max(1, Math.ceil(list.length / 10)),
+        );
+        return list.slice((s.pg - 1) * 10, s.pg * 10);
+      }
+      function tabs(items, current, attr) {
+        return (
+          '<div class="tabs">' +
+          items
+            .map(
+              ([key, label]) =>
+                '<button class="tab" data-' +
+                attr +
+                '="' +
+                key +
+                '" aria-pressed="' +
+                (key === current) +
+                '">' +
+                esc(label) +
+                "</button>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      const searchField = (placeholder) =>
+        '<label class="searchbox">' +
+        ic("search") +
+        '<input type="search" id="searchInput" aria-label="' +
+        placeholder +
+        '" placeholder="' +
+        placeholder +
+        '" value="' +
+        esc(s.query) +
+        '"></label>';
+      function orderResults(rows) {
+        const list = filtered(rows);
+        return table(paginate(list)) + pageBar(list.length);
+      }
+      function orderPage(rows) {
+        const pending = rows.filter((o) => nextTask(o)),
+          late = pending.filter(overdue).length;
+        const active = Boolean(
+          s.status || s.method || s.queue || s.amount || s.recipient,
+        );
+        const stageChoices = [
+          ["", "Todas las gestiones"],
+          ...Object.entries(queues).map(([k, q]) => [k, q.title]),
+          ["late", "QR fuera de plazo"],
+        ];
+        return (
+          '<section class="card"><div class="cardtitle tabletitle">' +
+          tabs(
+            [
+              ["all", "Todos"],
+              ["pending", "Por atender · " + pending.length],
+              ["sent", "QR enviados"],
+            ],
+            s.tab,
+            "tab",
+          ) +
+          btn("Actividad", "log", "history", "textbtn") +
+          "</div>" +
+          '<div class="filters">' +
+          searchField("Buscar pedido, comprador o destinatario") +
+          selectFilter("method", "Medio de pago", [
+            ["", "Todos los medios"],
+            ["card", "Tarjeta"],
+            ["yappy", "Yappy"],
+          ]) +
+          (s.tab === "pending"
+            ? selectFilter("queue", "Gestión", stageChoices)
+            : selectFilter("status", "Estado de pago", [
+                ["", "Todos los pagos"],
+                ["paid", "Aprobados"],
+                ["pending", "Pendientes"],
+                ["declined", "Rechazados"],
+              ])) +
+          selectFilter("amount", "Tipo de monto", [
+            ["", "Todos los montos"],
+            ["custom", "Personalizado"],
+            ["preset", "Recomendado"],
+          ]) +
+          selectFilter("recipient", "Tipo de entrega", [
+            ["", "Todas las entregas"],
+            ["gift", "Para regalar"],
+            ["self", "Para el comprador"],
+          ]) +
+          (active ? btn("Limpiar", "clear", "", "textbtn") : "") +
+          "</div>" +
+          (s.tab === "pending" && late && s.queue !== "late"
+            ? '<div class="latehint">' +
+              ic("clock") +
+              "<span>" +
+              plural(late, "pedido superó", "pedidos superaron") +
+              " la hora prevista para el envío del QR.</span>" +
+              btn("Revisar", "overdue", "", "textbtn") +
+              "</div>"
+            : "") +
+          '<div id="results">' +
+          orderResults(rows) +
+          "</div></section>"
+        );
+      }
+      function chart(rows) {
+        const len = days(s.from, s.to),
+          n = Math.min(15, len),
+          prevStart = isoDay(s.from, -len),
+          hasPrev = prevStart >= seedOld;
+        const endpoints = Array.from({ length: n }, (_, i) => [
+          Math.floor((i * len) / n),
+          Math.floor(((i + 1) * len) / n) - 1,
+        ]);
+        function series(batch, from) {
+          const bins = Array(n).fill(0);
+          for (const o of batch)
+            if (o.pay === "paid") {
+              const offset = days(from, o.date) - 1;
+              const idx = endpoints.findIndex(
+                ([a, b]) => offset >= a && offset <= b,
+              );
+              if (idx >= 0) bins[idx] += o.total;
+            }
+          return bins;
+        }
+        const current = series(rows, s.from),
+          prior = hasPrev
+            ? series(inRange(prevStart, isoDay(s.from, -1)), prevStart)
+            : [];
+        const max = Math.max(...current, ...prior, 1);
+        const unit =
+            max > 5000
+              ? 1000
+              : max > 1500
+                ? 500
+                : max > 300
+                  ? 100
+                  : max > 60
+                    ? 25
+                    : 10,
+          ymax = Math.ceil(max / (unit * 3)) * unit * 3;
+        const w = 630,
+          H = 160,
+          xx = (i) => (n === 1 ? 337 : 45 + (i * 570) / (n - 1)),
+          yy = (v) => 129 - (v / ymax) * 105,
+          points = (arr) => arr.map((v, i) => [xx(i), yy(v)]),
+          path = (arr) =>
+            points(arr)
+              .map(
+                ([x, y], i) =>
+                  (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1),
+              )
+              .join(" ");
+        let svg =
+          '<svg class="plot" role="img" aria-label="Ventas aprobadas en balboas, período actual y anterior" viewBox="0 0 ' +
+          w +
+          " " +
+          H +
+          '" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f29358" stop-opacity=".30"/><stop offset="1" stop-color="#f29358" stop-opacity=".025"/></linearGradient></defs>';
+        for (let j = 0; j < 4; j++) {
+          const v = (ymax * j) / 3,
+            y = yy(v);
+          svg +=
+            '<path d="M45 ' +
+            y +
+            'H615" class="chartgridline" stroke-dasharray="3 4"/><text x="36" y="' +
+            (y + 3) +
+            '" text-anchor="end">' +
+            (v >= 1000 ? +(v / 1000).toFixed(1) + "k" : num(v)) +
+            "</text>";
+        }
+        if (n > 1) {
+          svg +=
+            '<path d="' +
+            path(current) +
+            ' L615 129 L45 129Z" fill="url(#area)"/>';
+          if (hasPrev)
+            svg +=
+              '<path d="' +
+              path(prior) +
+              '" fill="none" class="chartprev" stroke-width="2" stroke-dasharray="4 5"/>';
+          svg +=
+            '<path d="' +
+            path(current) +
+            '" fill="none" class="chartcurrent" stroke-width="3.2" stroke-linejoin="round"/>';
+        } else
+          svg +=
+            '<circle cx="' +
+            xx(0) +
+            '" cy="' +
+            yy(prior[0] || 0) +
+            '" r="3" fill="#a3b4ba"/>';
+        svg +=
+          '<circle cx="' +
+          xx(n - 1) +
+          '" cy="' +
+          yy(current[n - 1]) +
+          '" r="4" class="chartpoint" stroke-width="2"/>';
+        for (const i of new Set([
+          0,
+          Math.floor((n - 1) / 3),
+          Math.floor(((n - 1) * 2) / 3),
+          n - 1,
+        ]))
+          svg +=
+            '<text x="' +
+            xx(i) +
+            '" y="152" text-anchor="' +
+            (n === 1
+              ? "middle"
+              : i === 0
+                ? "start"
+                : i === n - 1
+                  ? "end"
+                  : "middle") +
+            '">' +
+            displayDate(isoDay(s.from, endpoints[i][i === n - 1 ? 1 : 0])) +
+            "</text>";
+        for (let i = 0; i < n; i++) {
+          const [a, b] = endpoints[i];
+          svg +=
+            '<rect fill="transparent" x="' +
+            (xx(i) - (n === 1 ? 55 : 570 / Math.max(2, 2 * n))) +
+            '" y="13" width="' +
+            (n === 1 ? 110 : 570 / n) +
+            '" height="119"><title>' +
+            displayDate(isoDay(s.from, a)) +
+            (a === b ? "" : " – " + displayDate(isoDay(s.from, b))) +
+            " · " +
+            money(current[i]) +
+            "</title></rect>";
+        }
+        return (
+          '<article class="card pad sales-chart"><div class="cardheader"><div><h2>Evolución de ventas</h2><p>Pagos aprobados por fecha de compra</p></div><span class="unit-label">B/.</span></div><div class="chartbox">' +
+          svg +
+          '</svg></div><div class="cardfoot"><div class="legend"><span><i></i>Período actual</span>' +
+          (hasPrev ? '<span><i class="prev"></i>Período anterior</span>' : "") +
+          "</div><small>" +
+          num(len) +
+          " día" +
+          (len === 1 ? "" : "s") +
+          "</small></div></article>"
+        );
+      }
+      function grouped(rows, key) {
+        const map = new Map();
+        for (const o of rows) {
+          const k = key(o),
+            v = map.get(k) || [0, 0, 0];
+          v[0]++;
+          v[1] += o.qty;
+          v[2] += o.total;
+          map.set(k, v);
+        }
+        return [...map].sort((a, b) => b[1][2] - a[1][2]);
+      }
+      function simpleTable(head, body) {
+        return (
+          '<div class="tablewrap"><table><thead><tr>' +
+          head.map((k) => "<th>" + esc(k) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          body
+            .map(
+              (row) =>
+                "<tr>" +
+                row.map((t) => "<td>" + esc(t) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></div>" +
+          (!body.length
+            ? '<p class="empty">Sin resultados en el período.</p>'
+            : "")
+        );
+      }
+      function paymentMix(m) {
+        const total = m.revenue;
+        const cardTotal = m.approved
+          .filter((o) => o.method === "card")
+          .reduce((n, o) => n + o.total, 0);
+        const cardPct = total ? Math.round((100 * cardTotal) / total) : 0;
+        const series = [
+          ["Tarjeta", cardTotal, cardPct],
+          ["Yappy", total - cardTotal, total ? 100 - cardPct : 0],
+        ];
+        return (
+          '<section class="card pad"><h2>Medios de pago</h2><div class="mix"><div class="ring" style="--split:' +
+          cardPct +
+          "%;" +
+          (!total ? "background:#e9edf2;" : "") +
+          '"><span>' +
+          ic("wallet") +
+          "</span></div><div>" +
+          series
+            .map(
+              ([label, amt, pct], i) =>
+                '<div class="mix-row"><div><i class="swatch s' +
+                i +
+                '"></i>' +
+                label +
+                " <b>" +
+                pct +
+                "%</b></div><strong>" +
+                money(amt) +
+                "</strong></div>",
+            )
+            .join("") +
+          "</div></div></section>"
+        );
+      }
+      function amountGroups(approved) {
+        const groups = denominations.map((v) => ({
+          value: v,
+          label: shortMoney(v),
+          rows: approved.filter(
+            (o) => amountKind(o) === "preset" && o.denomination === v,
+          ),
+        }));
+        groups.push({
+          value: "Personalizado",
+          label: "Personalizado",
+          rows: approved.filter((o) => amountKind(o) === "custom"),
+        });
+        return groups.map((g) => ({ ...g, metrics: summarize(g.rows) }));
+      }
+      function recipientGroups(approved) {
+        return [
+          ["self", "Para el comprador"],
+          ["one", "Regalo a una persona"],
+          ["each", "Regalo individual"],
+        ].map(([key, label]) => {
+          const a = summarize(
+            approved.filter((o) => (o.deliveryMode || "self") === key),
+          );
+          return [label, a.orders, a.units, a.revenue];
+        });
+      }
+      function customBreakdown(approved) {
+        return grouped(
+          approved.filter((o) => amountKind(o) === "custom"),
+          (o) => o.denomination,
+        ).sort((a, b) => a[0] - b[0]);
+      }
+      function stats(rows) {
+        const m = summarize(rows);
+        const metrics = [
+          ["Ventas aprobadas", shortMoney(m.revenue), "wallet"],
+          ["Pedidos aprobados", num(m.approved.length), "order"],
+          ["Ticket promedio", money(m.avg), "chart"],
+        ];
+        const denom = amountGroups(m.approved).map(({ label, metrics: v }) => [
+          label,
+          num(v.orders),
+          num(v.units),
+          money(v.revenue),
+        ]);
+        const custom = customBreakdown(m.approved);
+        const breakdown = custom.length
+          ? '<details class="custom-values"><summary>Ver montos personalizados</summary>' +
+            simpleTable(
+              ["Valor del QR", "Pedidos", "Certificados", "Ventas"],
+              custom.map(([d, [n, q, t]]) => [
+                shortMoney(d),
+                num(n),
+                num(q),
+                money(t),
+              ]),
+            ) +
+            "</details>"
+          : "";
+        const buyers = ["J", "N"].map((kind) => {
+          const v = summarize(m.approved.filter((o) => o.kind === kind));
+          return [
+            kind === "J" ? "Empresas" : "Personas naturales",
+            num(v.orders),
+            money(v.revenue),
+          ];
+        });
+        return (
+          '<div class="stat-grid">' +
+          metrics
+            .map(
+              ([k, v, i]) =>
+                '<article class="card stat"><span>' +
+                ic(i) +
+                k +
+                "</span><strong>" +
+                v +
+                "</strong></article>",
+            )
+            .join("") +
+          '</div><div class="chartgrid">' +
+          chart(rows) +
+          paymentMix(m) +
+          '</div><div class="reportgrid"><section class="card"><div class="cardtitle tabletitle"><h2>Ventas por denominación</h2></div>' +
+          simpleTable(
+            ["Valor del QR", "Pedidos", "Certificados", "Ventas"],
+            denom,
+          ) +
+          breakdown +
+          '</section><section class="card"><div class="cardtitle tabletitle"><h2>Tipo de comprador</h2></div>' +
+          simpleTable(["Comprador", "Pedidos", "Ventas"], buyers) +
+          '<div class="cardtitle tabletitle"><h2>Destino de los certificados</h2></div>' +
+          simpleTable(
+            ["Entrega", "Pedidos", "Certificados"],
+            recipientGroups(m.approved).map(([k, n, q]) => [k, num(n), num(q)]),
+          ) +
+          "</section></div>"
+        );
+      }
+      function logRows() {
+        const query = norm(s.query.trim()),
+          start = isoDay(s.from, -1),
+          events = [];
+        for (const o of orders) {
+          if (o.date >= start && o.date <= s.to)
+            events.push(...eventList(o).map((e) => ({ ...e, id: o.id })));
+        }
+        events.push(
+          ...memory.events.filter(
+            (e) => byId.has(e.id) && byId.get(e.id).date < start,
+          ),
+        );
+        return events
+          .filter(
+            (a) =>
+              dateOnly(a.ts) >= s.from &&
+              dateOnly(a.ts) <= s.to &&
+              (!s.method || s.method === a.actor) &&
+              (!query ||
+                norm([a.id, a.txt, a.actor].join(" ")).includes(query)),
+          )
+          .sort((a, b) => b.ts - a.ts);
+      }
+      function logResults() {
+        const list = logRows(),
+          visible = paginate(list);
+        return (
+          '<section class="card"><div class="tablehead"><h2>Historial de actividad</h2><span class="muted">' +
+          num(list.length) +
+          (list.length === 1 ? " evento" : " eventos") +
+          "</span></div><table><thead><tr><th>Fecha y hora</th><th>Pedido</th><th>Evento</th><th>Origen</th></tr></thead><tbody>" +
+          visible
+            .map(
+              (a) =>
+                "<tr><td>" +
+                when(a.ts) +
+                "</td><td>" +
+                (byId.has(a.id) ? link(byId.get(a.id)) : esc(a.id)) +
+                "</td><td>" +
+                esc(a.txt) +
+                "</td><td>" +
+                esc(a.actor) +
+                "</td></tr>",
+            )
+            .join("") +
+          "</tbody></table>" +
+          (!list.length
+            ? '<p class="empty">Sin eventos para esta selección.</p>'
+            : "") +
+          pageBar(list.length) +
+          "</section>"
+        );
+      }
+      function logPage() {
+        return (
+          '<div class="card activityfilters"><div class="filters">' +
+          searchField("Buscar pedido o evento") +
+          selectFilter("method", "Origen del evento", [
+            ["", "Todos los orígenes"],
+            ...[
+              "Operaciones",
+              "Banco General",
+              "Delta Card",
+              "Notificaciones",
+              "Comercio electrónico",
+            ].map((v) => [v, v]),
+          ]) +
+          btn("Volver a pedidos", "allOrders", "", "textbtn") +
+          '</div></div><div id="results">' +
+          logResults() +
+          "</div>"
+        );
+      }
+      function render() {
+        renderNav();
+        header();
+        const rows = inRange();
+        $("content").innerHTML = {
+          home: () => home(rows),
+          orders: () => orderPage(rows),
+          stats: () => stats(rows),
+          log: logPage,
+        }[s.page]();
+      }
+      const pairs = (arr) =>
+        '<dl class="kv">' +
+        arr
+          .map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>")
+          .join("") +
+        "</dl>";
+      function available(o) {
+        const task = nextTask(o);
+        if (task === "register")
+          return [
+            [
+              "register",
+              o.reg === "failed" ? "Reintentar registro" : "Registrar compra",
+            ],
+          ];
+        if (task === "confirmation")
+          return [["confirmation", "Enviar confirmación"]];
+        if (
+          task === "sendqr" &&
+          states(o).some((st, i) => st !== "sent" && contact(o, i).email)
+        )
+          return [
+            [
+              "sendqr",
+              sentCount(o) ? "Enviar QR pendientes" : "Enviar certificados QR",
+            ],
+          ];
+        return o.delivery === "sent" &&
+          o.pay === "paid" &&
+          o.reg === "ok" &&
+          o.mail === "sent" &&
+          contacts(o).every((c) => c.email)
+          ? [["resend", "Reenviar certificados QR"]]
+          : [];
+      }
+      function flow(o) {
+        const stages = [
+          ["Pago", payStatus(o), o.pay === "paid"],
+          ["Registro", regStatus(o), o.reg === "ok"],
+          ["Confirmación", confStatus(o), o.mail === "sent"],
+          ["Entrega QR", delStatus(o), o.delivery === "sent"],
+        ];
+        const first = stages.findIndex(([, , done]) => !done);
+        return (
+          '<ol class="flow">' +
+          stages
+            .map(
+              ([title, state, done], i) =>
+                '<li class="' +
+                (done ? "complete" : i === first ? "current" : "") +
+                '"><span class="flowicon">' +
+                (done ? ic("check") : i + 1) +
+                "</span><strong>" +
+                title +
+                "</strong><small>" +
+                state +
+                "</small></li>",
+            )
+            .join("") +
+          "</ol>"
+        );
+      }
+      function deliveryPanel(o) {
+        const list = states(o),
+          count = sentCount(o),
+          ready = o.pay === "paid" && o.reg === "ok" && o.mail === "sent";
+        const button = available(o).find(([k]) => k === "sendqr");
+        const rows = list
+          .map((st, i) => {
+            const dest = contact(o, i),
+              act =
+                st === "sent"
+                  ? "Reenviar"
+                  : st === "failed"
+                    ? "Reintentar"
+                    : "Enviar";
+            const op =
+              ready && dest.email
+                ? '<button class="textbtn qr-action" data-qr-index="' +
+                  i +
+                  '" data-qr-state="' +
+                  esc(st) +
+                  '" aria-label="' +
+                  act +
+                  " QR " +
+                  (i + 1) +
+                  '">' +
+                  act +
+                  "</button>"
+                : "";
+            return (
+              '<li><div class="qr-row-head"><b>QR ' +
+              (i + 1) +
+              "</b>" +
+              badge(
+                qrLabel(st),
+                st === "sent" ? "ok" : st === "failed" ? "issue" : "wait",
+              ) +
+              '</div><div class="qr-row-body"><div><strong>' +
+              esc(dest.name) +
+              "</strong><small>" +
+              esc(dest.email || "Correo sin indicar") +
+              "</small></div>" +
+              op +
+              "</div></li>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="delivery-panel"><div class="smallheading"><h3>Entrega por certificado</h3>' +
+          btn("Exportar entregas", "exportDelivery", "export", "textbtn") +
+          "</div><p>" +
+          esc(deliveryLabel(o)) +
+          " · " +
+          count +
+          " de " +
+          o.qty +
+          " QR enviados</p>" +
+          (button
+            ? btn(button[1], button[0], "mail", "btn primary wide")
+            : "") +
+          '<ol class="qr-list">' +
+          rows +
+          "</ol></section>"
+        );
+      }
+      function detail(o) {
+        const a = available(o)[0],
+          recent = eventList(o);
+        const cut = overdue(o)
+          ? '<p class="overline">' +
+            ic("clock") +
+            " Envío QR fuera de plazo · " +
+            esc(when(o.ts + 3600000)) +
+            "</p>"
+          : "";
+        const steps =
+          '<section class="order-flow"><h3>Seguimiento</h3>' +
+          flow(o) +
+          cut +
+          (a
+            ? btn(
+                a[1],
+                a[0],
+                a[0] === "register" ? "sync" : "mail",
+                "btn primary wide",
+              )
+            : "") +
+          "</section>";
+        const profile =
+          '<section class="detaildata"><h3>Comprador</h3>' +
+          pairs([
+            ["Nombre", o.name],
+            [o.kind === "J" ? "RUC" : "Cédula", o.doc],
+            ["Correo de confirmación", o.email],
+            ["Identidad fiscal", "Nombre asociado al documento · DGI"],
+          ]) +
+          "</section>";
+        const sale =
+          '<section class="detaildata"><h3>Compra digital</h3>' +
+          pairs([
+            ["Certificados QR", o.qty + " × " + money(o.denomination)],
+            ["Tipo de monto", amountLabel(o)],
+            ["Entrega", deliveryLabel(o)],
+            ["Método de pago", payName[o.method]],
+            ["Referencia", ref(o) || "Sin aprobación"],
+          ]) +
+          "</section>";
+        const delivery =
+          '<section class="detaildata"><div class="smallheading"><h3>Destinatarios de los QR</h3><button data-detailtab="delivery" class="textbtn">Ver entregas</button></div>' +
+          pairs(
+            o.deliveryMode === "each"
+              ? [
+                  ["Asignación", "Uno por certificado"],
+                  ["QR enviados", sentCount(o) + " de " + o.qty],
+                ]
+              : [
+                  ["Nombre", contact(o, 0).name],
+                  ["Correo de entrega", contact(o, 0).email || "Sin indicar"],
+                ],
+          ) +
+          "</section>";
+        const history =
+          '<section class="detaildata"><h3>Nota para el equipo</h3><textarea id="note" aria-label="Nota interna" maxlength="800" placeholder="Añadir una nota interna"></textarea>' +
+          btn("Guardar nota", "note", "", "btn") +
+          '</section><section class="detaildata"><h3>Historial del pedido</h3>' +
+          recent
+            .map(
+              (e) =>
+                '<div class="logrow"><i></i><div>' +
+                esc(e.txt) +
+                "<small>" +
+                when(e.ts) +
+                " · " +
+                esc(e.actor) +
+                "</small></div></div>",
+            )
+            .join("") +
+          "</section>";
+        return (
+          '<header class="detailhead"><div class="detailid"><span>Detalle del pedido</span><button class="iconbtn" data-close="drawer" aria-label="Cerrar detalle">' +
+          ic("close") +
+          '</button></div><h2 id="detailTitle">' +
+          o.id +
+          "</h2><p>" +
+          displayDate(o.date, true) +
+          " · " +
+          time(o.ts) +
+          '</p><div class="order-amount"><b>' +
+          money(o.total) +
+          "</b>" +
+          badge(...statusOf(o)) +
+          '</div></header><div class="detailbody">' +
+          tabs(
+            [
+              ["summary", "Resumen"],
+              ["delivery", "Entrega de QR"],
+              ["history", "Actividad y notas"],
+            ],
+            s.detailTab,
+            "detailtab",
+          ) +
+          (s.detailTab === "history"
+            ? history
+            : s.detailTab === "delivery"
+              ? deliveryPanel(o)
+              : steps + profile + sale + delivery) +
+          "</div>"
+        );
+      }
+      function openDetail(id) {
+        const o = byId.get(id);
+        if (!o) return;
+        s.open = id;
+        s.detailTab = "summary";
+        $("details").innerHTML = detail(o);
+        if (!$("drawer").open) $("drawer").showModal();
+        $("drawer").scrollTop = 0;
+      }
+      function notify(msg) {
+        $("toast").textContent = msg;
+        $("toast").hidden = false;
+        clearTimeout(notify.t);
+        notify.t = setTimeout(() => ($("toast").hidden = true), 3200);
+      }
+      function mutate(act, index, expected) {
+        const o = byId.get(s.open);
+        if (!o) return;
+        let txt;
+        if (act === "note") {
+          const value = $("note").value.trim();
+          if (!value) {
+            $("note").focus();
+            return;
+          }
+          txt = "Nota interna · " + value;
+        } else if (act === "qr") {
+          if (
+            o.pay !== "paid" ||
+            o.reg !== "ok" ||
+            o.mail !== "sent" ||
+            !Number.isInteger(index) ||
+            index < 0 ||
+            index >= o.qty
+          )
+            return;
+          const list = states(o).slice(),
+            email = contact(o, index).email;
+          if (!email || list[index] !== expected) return;
+          txt =
+            (list[index] === "sent" ? "Reenvío" : "Envío") +
+            " del QR " +
+            (index + 1) +
+            " · " +
+            email;
+          list[index] = "sent";
+          o.qrStates = list;
+          o.delivery = deliveryState(list);
+        } else {
+          if (!available(o).some(([k]) => k === act)) return;
+          if (act === "register") {
+            o.reg = "ok";
+            o.mail = "queued";
+            o.delivery = "queued";
+            o.qrStates = Array(o.qty).fill("queued");
+            txt = "Compra registrada en Delta Card";
+          }
+          if (act === "confirmation") {
+            o.mail = "sent";
+            txt = "Confirmación de compra enviada · " + o.email;
+          }
+          if (act === "resend") {
+            const emails = [...new Set(contacts(o).map((c) => c.email))];
+            txt =
+              "Reenvío de " +
+              plural(o.qty, "certificado QR", "certificados QR") +
+              " · " +
+              emails.join(" / ");
+          }
+          if (act === "sendqr") {
+            const list = states(o).slice(),
+              targets = [];
+            list.forEach((st, i) => {
+              const email = contact(o, i).email;
+              if (st !== "sent" && email) {
+                targets.push("QR " + (i + 1) + " · " + email);
+                list[i] = "sent";
+              }
+            });
+            if (!targets.length) return;
+            o.qrStates = list;
+            o.delivery = deliveryState(list);
+            txt = "Envío de certificados · " + targets.join(" / ");
+          }
+        }
+        const e = { id: o.id, ts: Date.now(), txt, actor: "Operaciones" };
+        memory.events.unshift(e);
+        memory.changes[o.id] = {
+          reg: o.reg,
+          mail: o.mail,
+          delivery: o.delivery,
+          pay: o.pay,
+          qrStates: o.qrStates,
+          seed: seeds.get(o.id),
+        };
+        const saved = persist(),
+          scroll = $("drawer").scrollTop;
+        render();
+        $("details").innerHTML = detail(o);
+        $("drawer").scrollTop = scroll;
+        notify(
+          (act === "note" ? "Nota guardada" : "Gestión registrada") +
+            (saved ? "" : " · Disponible durante esta sesión"),
+        );
+      }
+      const csvSafe = (v) => {
+        let t = String(v ?? "");
+        if (/^[=+@\-\t\r]/.test(t)) t = "'" + t;
+        return '"' + t.replaceAll('"', '""') + '"';
+      };
+      function exportDelivery() {
+        const o = byId.get(s.open);
+        if (!o) return;
+        const lines = [
+          [
+            "Pedido",
+            "QR",
+            "Valor (B/.)",
+            "Tipo de monto",
+            "Tipo de entrega",
+            "Comprador",
+            "Correo de confirmación",
+            "Destinatario",
+            "Correo de entrega",
+            "Estado de entrega",
+          ],
+        ];
+        states(o).forEach((st, i) => {
+          const c = contact(o, i);
+          lines.push([
+            o.id,
+            i + 1,
+            o.denomination,
+            amountLabel(o),
+            deliveryLabel(o),
+            o.name,
+            o.email,
+            c.name,
+            c.email,
+            qrLabel(st),
+          ]);
+        });
+        saveCSV(lines, "Delta-Entregas-" + o.id);
+      }
+      function exportCSV() {
+        const rows = inRange();
+        let lines;
+        if (s.page === "log") {
+          lines = [
+            ["Fecha y hora (Panamá)", "Pedido", "Evento", "Origen"],
+            ...logRows().map((e) => [
+              dateOnly(e.ts) + " " + time(e.ts),
+              e.id,
+              e.txt,
+              e.actor,
+            ]),
+          ];
+        } else if (s.page === "orders") {
+          lines = [
+            [
+              "Pedido",
+              "Fecha (Panamá)",
+              "Comprador",
+              "RUC o cédula",
+              "Correo de confirmación",
+              "Cantidad de QR",
+              "Valor unitario (B/.)",
+              "Tipo de monto",
+              "Total (B/.)",
+              "Medio",
+              "Pago",
+              "Referencia",
+              "Registro Delta Card",
+              "Confirmación",
+              "Tipo de entrega",
+              "Destinatarios",
+              "Correos de entrega",
+              "QR enviados",
+              "Entrega QR",
+              "Fuera de plazo",
+            ],
+            ...filtered(rows).map((o) => {
+              const list = contacts(o);
+              return [
+                o.id,
+                o.date + " " + time(o.ts),
+                o.name,
+                o.doc,
+                o.email,
+                o.qty,
+                o.denomination,
+                amountLabel(o),
+                o.total,
+                payName[o.method],
+                payStatus(o),
+                ref(o),
+                regStatus(o),
+                confStatus(o),
+                deliveryLabel(o),
+                list.map((r) => r.name).join(" | "),
+                list.map((r) => r.email).join(" | "),
+                sentCount(o),
+                delStatus(o),
+                overdue(o) ? "Sí" : "No",
+              ];
+            }),
+          ];
+        } else {
+          const m = summarize(rows),
+            sent = m.approved.reduce((v, o) => v + sentCount(o), 0);
+          lines = [
+            ["Período", s.from, s.to],
+            ["Indicador", "Valor"],
+            ["Ventas aprobadas (B/.)", m.revenue],
+            ["Pedidos recibidos", m.orders],
+            ["Pedidos aprobados", m.approved.length],
+            ["Certificados vendidos", m.units],
+            ["QR enviados", sent],
+            ["Ticket promedio (B/.)", m.avg.toFixed(2)],
+            [],
+            [
+              "Denominación (B/.)",
+              "Pedidos aprobados",
+              "Certificados",
+              "Ventas (B/.)",
+            ],
+            ...amountGroups(m.approved).map(({ value, metrics: a }) => [
+              value,
+              a.orders,
+              a.units,
+              a.revenue,
+            ]),
+            [],
+            [
+              "Detalle de montos personalizados (B/.)",
+              "Pedidos aprobados",
+              "Certificados",
+              "Ventas (B/.)",
+            ],
+            ...customBreakdown(m.approved).map(([d, totals]) => [d, ...totals]),
+            [],
+            ["Medio", "Ventas (B/.)"],
+            ...Object.entries(payName).map(([k, n]) => [
+              n,
+              summarize(m.approved.filter((o) => o.method === k)).revenue,
+            ]),
+            [],
+            ["Tipo de comprador", "Ventas (B/.)"],
+            ...["J", "N"].map((k) => [
+              k === "J" ? "Empresas" : "Personas naturales",
+              summarize(m.approved.filter((o) => o.kind === k)).revenue,
+            ]),
+            [],
+            [
+              "Destino de los certificados",
+              "Pedidos aprobados",
+              "Certificados",
+              "Ventas (B/.)",
+            ],
+            ...recipientGroups(m.approved),
+            [],
+            ["Gestión pendiente", "Pedidos"],
+            ...Object.entries(queues).map(([k, q]) => [
+              q.title,
+              rows.filter((o) => nextTask(o) === k).length,
+            ]),
+          ];
+        }
+        saveCSV(lines, "Delta-" + names[s.page] + "-" + s.from + "-" + s.to);
+      }
+      function saveCSV(lines, filename) {
+        const blob = new Blob(
+          [
+            "\uFEFF" +
+              lines.map((row) => row.map(csvSafe).join(",")).join("\r\n"),
+          ],
+          { type: "text/csv;charset=utf-8" },
+        );
+        const url = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = filename + ".csv";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        notify("Archivo CSV preparado");
+      }
+      function quickSearch() {
+        go("orders");
+        $("searchInput").focus();
+      }
+      function rangeOpen() {
+        $("fromDate").min = seedOld;
+        $("toDate").min = seedOld;
+        $("fromDate").max = anchor;
+        $("toDate").max = anchor;
+        $("fromDate").value = s.from;
+        $("toDate").value = s.to;
+        $("quickRanges").innerHTML = Object.entries(periods)
+          .map(
+            ([k, t]) =>
+              '<button class="btn" data-days="' +
+              k +
+              '" type="button">' +
+              t +
+              "</button>",
+          )
+          .join("");
+        $("rangeMsg").textContent = "Fechas y horas de Panamá.";
+        $("rangeDlg").showModal();
+      }
+      $("rangeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const from = $("fromDate").value,
+          to = $("toDate").value;
+        if (from > to) {
+          $("rangeMsg").textContent =
+            "La fecha inicial debe ser anterior o igual a la final.";
+          return;
+        }
+        Object.assign(s, { from, to, pg: 1 });
+        $("rangeDlg").close();
+        render();
+      });
+      function showQueue(queue = "") {
+        go("orders");
+        s.tab = "pending";
+        s.queue = queue;
+        render();
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button"),
+          d = b?.dataset || {};
+        if (!b) {
+          const row = e.target.closest("tr[data-open]");
+          if (row) openDetail(row.dataset.open);
+          return;
+        }
+        if (b.disabled) return;
+        if (d.close) {
+          $(d.close).close();
+          return;
+        }
+        if (d.page) {
+          go(d.page);
+          return;
+        }
+        if (d.detail) {
+          openDetail(d.detail);
+          return;
+        }
+        if (d.qrIndex !== undefined) {
+          mutate("qr", Number(d.qrIndex), d.qrState);
+          return;
+        }
+        if (d.detailtab) {
+          s.detailTab = d.detailtab;
+          $("details").innerHTML = detail(byId.get(s.open));
+          return;
+        }
+        if (d.days) {
+          $("fromDate").value = isoDay(anchor, 1 - Number(d.days));
+          $("toDate").value = anchor;
+          return;
+        }
+        if (d.queue) {
+          showQueue(d.queue);
+          return;
+        }
+        if (d.tab) {
+          s.tab = d.tab;
+          s.queue = "";
+          s.status = "";
+          s.pg = 1;
+          render();
+          return;
+        }
+        if (b.id === "searchTop") {
+          quickSearch();
+          return;
+        }
+        switch (d.action) {
+          case "allOrders":
+            go("orders");
+            break;
+          case "log":
+            go("log");
+            break;
+          case "pending":
+            showQueue();
+            break;
+          case "overdue":
+            showQueue("late");
+            break;
+          case "export":
+            exportCSV();
+            break;
+          case "exportDelivery":
+            exportDelivery();
+            break;
+          case "range":
+            rangeOpen();
+            break;
+          case "clear":
+            Object.assign(s, {
+              status: "",
+              method: "",
+              queue: "",
+              query: "",
+              amount: "",
+              recipient: "",
+              pg: 1,
+            });
+            render();
+            break;
+          case "next":
+            s.pg++;
+            render();
+            break;
+          case "prev":
+            s.pg--;
+            render();
+            break;
+          case "note":
+          case "register":
+          case "confirmation":
+          case "sendqr":
+          case "resend":
+            mutate(d.action);
+            break;
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.dataset.filter) {
+          s[e.target.dataset.filter] = e.target.value;
+          s.pg = 1;
+          render();
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "searchInput") {
+          s.query = e.target.value;
+          s.pg = 1;
+          $("results").innerHTML =
+            s.page === "log" ? logResults() : orderResults(inRange());
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !document.querySelector("dialog[open]") &&
+          !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)
+        ) {
+          e.preventDefault();
+          quickSearch();
+        }
+      });
+      for (const d of document.querySelectorAll("dialog"))
+        d.addEventListener("click", (e) => {
+          if (e.target !== d) return;
+          const r = d.getBoundingClientRect();
+          if (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          )
+            d.close();
+        });
+      for (const n of document.querySelectorAll("[data-ic]"))
+        n.innerHTML = ic(n.dataset.ic);
+      render();
+    </script>
+  </body>
+</html>
